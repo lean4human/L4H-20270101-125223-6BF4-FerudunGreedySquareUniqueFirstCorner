@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "b9990d5f5594ff97f67076ed14a331507f6b14cf6c55906a6d98014f124c8c8e",
-      "source": {
-        "revision": "8c964bf8d321efc5d3f47012f0366ff8a08e188a",
-        "path": "README.md",
-        "sha256": "2f0e288016ba29b0c7ffad4566f205df6346e56a25b160870e1f502b3866ace0",
-        "authors": [
-          "Alper Ferudun"
-        ],
-        "locator": "OEIS A401737, revision four, lines 5, 8 and 11 to 18, second conjecture and greedy rule",
-        "prior_credit": "Alper Ferudun supplied the original assertions and program. The preceding public edition preserved the two conjectures. The later calculation and its verification scope are credited in the chapter."
-      },
       "reading": {
         "en": {
           "statement": "Does every color have a first containing square whose only occurrence of the color is the diagonal corner, at the first diagonal index $a(n)$?",
@@ -35,7 +23,43 @@
           "title": "Ferudun 贪心配色首现方格的唯一角点",
           "value": "判定每种颜色是否在从原点起的首现方格中仅出现在对角角点。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The origin is the entire first square for color zero. For larger radii both boundary axes and all corner cells are included.",
+        "correspondence": {
+          "conclusion": "Decides whether every color first occurs in an origin-based square uniquely at its diagonal corner.",
+          "correspondence": "The Lean indices, inclusive square bounds and least diagonal position match the original entry.",
+          "definitions": "The exclusions test all three predecessor corners of every allowed positive side.",
+          "hypotheses": "At each cell take the least unused color under the greedy rule.",
+          "reviewer": "site-review-Ek9WR9ryHCNDqQuNqZdVrfBn4uuoETkc8fhbAXMZa2c",
+          "scope": "Every natural color and all cells of its inclusive first square.",
+          "source_statement": "Unique first-square corners in Ferudun’s greedy coloring"
+        },
+        "dependencies": "The recurrence fixes the array. The stronger earlier-diagonal bound of the companion entry is neither a premise nor a proved result of this target.",
+        "domains": "Natural coordinates and colors, with the source offset zero.",
+        "evidence": {
+          "audit_sha256": "252478b35d975553f6315af988b28b1f2195b14e5110e9598153c1c5c7601338",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f198198416b69b9a47e507bf2c2080d1345604dfab7eebd04ac82da2327db95e"
+        },
+        "nonvacuity": "A greedy array exists by recursion since all three predecessor corners have smaller coordinate sum.",
+        "preparer": "site-publication-8c964bf8d321efc5d3f47012f0366ff8a08e188a",
+        "reviewer": "site-review-Ek9WR9ryHCNDqQuNqZdVrfBn4uuoETkc8fhbAXMZa2c",
+        "source_sha256": "2f0e288016ba29b0c7ffad4566f205df6346e56a25b160870e1f502b3866ace0",
+        "target_digest": "b9990d5f5594ff97f67076ed14a331507f6b14cf6c55906a6d98014f124c8c8e"
+      },
+      "source": {
+        "authors": [
+          "Alper Ferudun"
+        ],
+        "locator": "OEIS A401737, revision four, lines 5, 8 and 11 to 18, second conjecture and greedy rule",
+        "path": "README.md",
+        "prior_credit": "Alper Ferudun supplied the original assertions and program. The preceding public edition preserved the two conjectures. The later calculation and its verification scope are credited in the chapter.",
+        "revision": "8c964bf8d321efc5d3f47012f0366ff8a08e188a",
+        "sha256": "2f0e288016ba29b0c7ffad4566f205df6346e56a25b160870e1f502b3866ace0"
+      },
+      "state": "ready",
+      "target_digest": "b9990d5f5594ff97f67076ed14a331507f6b14cf6c55906a6d98014f124c8c8e"
     }
   }
 }

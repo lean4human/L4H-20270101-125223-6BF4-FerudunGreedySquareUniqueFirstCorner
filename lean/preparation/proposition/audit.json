@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For shade zero the initial diagonal entry is the witness and there are no earlier indices.",
+      "clause": "first-diagonal",
+      "conclusion": "The radius equals the first diagonal index of the given shade.",
+      "definitions": "The excluded colors are exactly those shared by the three earlier corners of a positive-side axis-aligned square. Each cell takes the least permitted shade.",
+      "dependencies": "First diagonal indices use the greedy recurrence and the least-witness condition, as in the fixed definition.",
+      "hypotheses": "The array is defined on pairs of nonnegative integers and satisfies the least permitted shade condition at all cells.",
+      "nonvacuity": "Occurrences for the independently checked shades provide concrete finite witnesses without proving the full universal claim.",
+      "quantifiers": "Every nonnegative shade in every greedy coloring and all diagonal indices earlier than its chosen radius.",
+      "scope_and_credit": "Alper Ferudun states the original two conjectures and compiled the finite table. The later computations and proved reductions are credited separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the initial radius there are no smaller nonnegative radii. For color three the four prior and next small squares are checked by the scalar recurrence.",
+      "clause": "least-radius",
+      "conclusion": "All squares of smaller radius omit the shade, and the square at the chosen radius contains it.",
+      "definitions": "The excluded colors are exactly those shared by the three earlier corners of a positive-side axis-aligned square. Each cell takes the least permitted shade.",
+      "dependencies": "The companion earlier-diagonal conjecture would ensure this through the proved no-skips property. The target itself assumes neither conjecture.",
+      "hypotheses": "The array is defined on pairs of nonnegative integers and satisfies the least permitted shade condition at all cells.",
+      "nonvacuity": "The corner of the declared radius belongs to the closed square and has the required shade.",
+      "quantifiers": "Each chosen shade and every pair of coordinates in a square with strictly smaller radius.",
+      "scope_and_credit": "Alper Ferudun states the original two conjectures and compiled the finite table. The later computations and proved reductions are credited separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The radius zero allows only one possible pair. The independent size 4096 replay checked exactly one corner occurrence at the first square for shade nineteen.",
+      "clause": "unique-corner",
+      "conclusion": "Any occurrence of the shade there forces both coordinates to equal the radius.",
+      "definitions": "The excluded colors are exactly those shared by the three earlier corners of a positive-side axis-aligned square. Each cell takes the least permitted shade.",
+      "dependencies": "The source describes the uniqueness conjecture separately from the existence of a first diagonal index. The finite replay does not answer the full claim.",
+      "hypotheses": "The array is defined on pairs of nonnegative integers and satisfies the least permitted shade condition at all cells.",
+      "nonvacuity": "The proposed corner is an actual occurrence by the first diagonal color conjunct, so the uniqueness is meaningful.",
+      "quantifiers": "All nonnegative coordinate pairs in the closed first square for each shade.",
+      "scope_and_credit": "Alper Ferudun states the original two conjectures and compiled the finite table. The later computations and proved reductions are credited separately.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f198198416b69b9a47e507bf2c2080d1345604dfab7eebd04ac82da2327db95e",
+  "repository": "lean4human/L4H-20270101-125223-6BF4-FerudunGreedySquareUniqueFirstCorner",
+  "reviewer_operation": "site-review-Ek9WR9ryHCNDqQuNqZdVrfBn4uuoETkc8fhbAXMZa2c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The target requires every shade to have a first diagonal occurrence and excludes it from smaller squares. The whole first square has only the diagonal corner in that shade. These are all clauses of the original second conjecture. The Lean source keeps the nonnegative coordinate domain, the complete greedy rule and the stated extent of the finite evidence or universal claim.",
+  "source_digest": "2f0e288016ba29b0c7ffad4566f205df6346e56a25b160870e1f502b3866ace0",
+  "target_id": "proposition"
+}
