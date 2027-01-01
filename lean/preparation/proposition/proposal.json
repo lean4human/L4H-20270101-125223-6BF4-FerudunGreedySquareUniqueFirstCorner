@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Least k such that A401736(k) = n.",
+      "id": "first-diagonal",
+      "lean_fragment": "firstDiagonalColor array shade radius",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) is also the least m such that color n occurs in the square [0,m]^2",
+      "id": "least-radius",
+      "lean_fragment": "∀ m < radius, ∀ x ≤ m, ∀ y ≤ m, array x y ≠ shade",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(a(n),a(n)) is the only cell of color n in [0,a(n)]^2",
+      "id": "unique-corner",
+      "lean_fragment": "∀ x ≤ radius, ∀ y ≤ radius, array x y = shade → x = radius ∧ y = radius",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8c964bf8d321efc5d3f47012f0366ff8a08e188a",
+  "reading": {
+    "en": {
+      "contribution": "Decides whether every color first occurs in an origin-based square uniquely at its diagonal corner.",
+      "credit": "Alper Ferudun states the original claim.",
+      "motivation": "Unique first-square corners in Ferudun’s greedy coloring",
+      "statement": "Does every color have a first containing square whose only occurrence of the color is the diagonal corner, at the first diagonal index $a(n)$?",
+      "title": "Unique first-square corners in Ferudun’s greedy coloring"
+    },
+    "zh": {
+      "contribution": "判定每种颜色是否在从原点起的首现方格中仅出现在对角角点。",
+      "credit": "原命题由 Alper Ferudun 提出。",
+      "motivation": "Ferudun 贪心配色首现方格的唯一角点",
+      "statement": "对每种颜色，首次包含它的方块内是否只有对角顶点染成该颜色，且该顶点的对角下标就是 $a(n)$？",
+      "title": "Ferudun 贪心配色首现方格的唯一角点"
+    }
+  },
+  "repository": "lean4human/L4H-20270101-125223-6BF4-FerudunGreedySquareUniqueFirstCorner",
+  "review_scope": {
+    "boundary_cases": "The origin is the entire first square for color zero. For larger radii both boundary axes and all corner cells are included.",
+    "correspondence": {
+      "conclusion": "Decides whether every color first occurs in an origin-based square uniquely at its diagonal corner.",
+      "correspondence": "The Lean indices, inclusive square bounds and least diagonal position match the original entry.",
+      "definitions": "The exclusions test all three predecessor corners of every allowed positive side.",
+      "hypotheses": "At each cell take the least unused color under the greedy rule.",
+      "reviewer": "site-review-Ek9WR9ryHCNDqQuNqZdVrfBn4uuoETkc8fhbAXMZa2c",
+      "scope": "Every natural color and all cells of its inclusive first square.",
+      "source_statement": "Unique first-square corners in Ferudun’s greedy coloring"
+    },
+    "dependencies": "The recurrence fixes the array. The stronger earlier-diagonal bound of the companion entry is neither a premise nor a proved result of this target.",
+    "domains": "Natural coordinates and colors, with the source offset zero.",
+    "nonvacuity": "A greedy array exists by recursion since all three predecessor corners have smaller coordinate sum.",
+    "preparer": "site-publication-8c964bf8d321efc5d3f47012f0366ff8a08e188a",
+    "reviewer": "site-review-Ek9WR9ryHCNDqQuNqZdVrfBn4uuoETkc8fhbAXMZa2c",
+    "source_sha256": "2f0e288016ba29b0c7ffad4566f205df6346e56a25b160870e1f502b3866ace0",
+    "target_digest": "b9990d5f5594ff97f67076ed14a331507f6b14cf6c55906a6d98014f124c8c8e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alper Ferudun"
+    ],
+    "locator": "OEIS A401737, revision four, lines 5, 8 and 11 to 18, second conjecture and greedy rule",
+    "path": "README.md",
+    "prior_credit": "Alper Ferudun supplied the original assertions and program. The preceding public edition preserved the two conjectures. The later calculation and its verification scope are credited in the chapter.",
+    "revision": "8c964bf8d321efc5d3f47012f0366ff8a08e188a",
+    "sha256": "2f0e288016ba29b0c7ffad4566f205df6346e56a25b160870e1f502b3866ace0"
+  },
+  "source_digest": "2f0e288016ba29b0c7ffad4566f205df6346e56a25b160870e1f502b3866ace0",
+  "sources": {
+    "README.md": {
+      "sha256": "2f0e288016ba29b0c7ffad4566f205df6346e56a25b160870e1f502b3866ace0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef isExcludedSquareColor (array : Nat → Nat → Nat) (x y shade : Nat) : Prop :=\n  ∃ side : Nat, 0 < side ∧ side ≤ x ∧ side ≤ y ∧\n    array (x - side) (y - side) = shade ∧\n    array (x - side) y = shade ∧\n    array x (y - side) = shade\n\ndef followsGreedySquareRule (array : Nat → Nat → Nat) : Prop :=\n  ∀ x y, IsLeast {shade : Nat | ¬ isExcludedSquareColor array x y shade} (array x y)\n\ndef firstDiagonalColor (array : Nat → Nat → Nat) (shade index : Nat) : Prop :=\n  array index index = shade ∧ ∀ earlier < index, array earlier earlier ≠ shade\n\ndef firstSquareColor (array : Nat → Nat → Nat) (shade radius : Nat) : Prop :=\n  firstDiagonalColor array shade radius ∧\n  (∀ m < radius, ∀ x ≤ m, ∀ y ≤ m, array x y ≠ shade) ∧\n  ∀ x ≤ radius, ∀ y ≤ radius, array x y = shade → x = radius ∧ y = radius\n\ndef wishpool_target_prop : Prop :=\n  ∀ array : Nat → Nat → Nat, followsGreedySquareRule array →\n    ∀ shade, ∃ radius, firstSquareColor array shade radius\n",
+    "state": "preparing",
+    "target_digest": "b9990d5f5594ff97f67076ed14a331507f6b14cf6c55906a6d98014f124c8c8e"
+  },
+  "target_id": "proposition"
+}
