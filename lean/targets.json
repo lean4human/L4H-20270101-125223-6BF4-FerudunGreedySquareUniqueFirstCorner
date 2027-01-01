@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20270101-125223-6BF4-FerudunGreedySquareUniqueFirstCorner",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "b9990d5f5594ff97f67076ed14a331507f6b14cf6c55906a6d98014f124c8c8e",
+      "source": {
+        "revision": "8c964bf8d321efc5d3f47012f0366ff8a08e188a",
+        "path": "README.md",
+        "sha256": "2f0e288016ba29b0c7ffad4566f205df6346e56a25b160870e1f502b3866ace0",
+        "authors": [
+          "Alper Ferudun"
+        ],
+        "locator": "OEIS A401737, revision four, lines 5, 8 and 11 to 18, second conjecture and greedy rule",
+        "prior_credit": "Alper Ferudun supplied the original assertions and program. The preceding public edition preserved the two conjectures. The later calculation and its verification scope are credited in the chapter."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does every color have a first containing square whose only occurrence of the color is the diagonal corner, at the first diagonal index $a(n)$?",
+          "title": "Unique first-square corners in Ferudun’s greedy coloring",
+          "value": "Decides whether every color first occurs in an origin-based square uniquely at its diagonal corner."
+        },
+        "zh": {
+          "statement": "对每种颜色，首次包含它的方块内是否只有对角顶点染成该颜色，且该顶点的对角下标就是 $a(n)$？",
+          "title": "Ferudun 贪心配色首现方格的唯一角点",
+          "value": "判定每种颜色是否在从原点起的首现方格中仅出现在对角角点。"
+        }
+      }
+    }
+  }
 }
